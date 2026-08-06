@@ -49,14 +49,14 @@ set(cxx_sources
 	src/vector.cpp
 )
 
-add_darling_object_library(cxx_obj ${cxx_sources})
+add_osxie_object_library(cxx_obj ${cxx_sources})
 make_fat(cxx_obj)
 
 set(DYLIB_INSTALL_NAME "/usr/lib/libc++.1.dylib")
 set(DYLIB_COMPAT_VERSION "1.0.0")
 set(DYLIB_CURRENT_VERSION "1.0.0")
 
-add_darling_library(cxx SHARED $<TARGET_OBJECTS:cxx_obj>)
+add_osxie_library(cxx SHARED $<TARGET_OBJECTS:cxx_obj>)
 make_fat(cxx)
 target_link_libraries(cxx PRIVATE system cxxabi)
 set_target_properties(cxx PROPERTIES OUTPUT_NAME "c++.1")
@@ -66,10 +66,10 @@ set_property(TARGET cxx APPEND_STRING PROPERTY LINK_FLAGS " \
       -Wl,-force_symbols_not_weak_list,${CMAKE_CURRENT_SOURCE_DIR}/lib/notweak.exp \
       -Wl,-force_symbols_weak_list,${CMAKE_CURRENT_SOURCE_DIR}/lib/weak.exp ")
 
-install(TARGETS cxx DESTINATION libexec/darling/usr/lib)
-InstallSymlink("libc++.1.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libc++.dylib")
+install(TARGETS cxx DESTINATION libexec/osxie/usr/lib)
+InstallSymlink("libc++.1.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/lib/libc++.dylib")
 
 # For dyld only
-add_darling_static_library(cxx_static SOURCES ${cxx_sources})
+add_osxie_static_library(cxx_static SOURCES ${cxx_sources})
 make_fat(cxx_static)
 
